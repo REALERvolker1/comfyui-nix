@@ -1,9 +1,9 @@
 {
   comfyui = {
-    version = "0.44.0";
-    releaseDate = "2026-11-04T01:12:27Z";
-    rev = "2c75dc1b379a59e0880619d029607af5169a62ef";
-    hash = "sha256-iuuLmC1j4bsoLshCrO+RDcNO2JuvtoKzIqEGpmKNBN0=";
+    version = "0.46.0";
+    releaseDate = "2026-11-18T22:55:32Z";
+    rev = "a277b5bf213e8a44fa34817b7770b54f86ef4cea";
+    hash = "sha256-WO3xkaRVxDbfiRJC+RfljSOOdj6CAkflgZxv4cKe4vs=";
   };
 
   vendored = {
@@ -14,27 +14,27 @@
     };
 
     frontendPackage = {
-      version = "1.57.6";
-      url = "https://files.pythonhosted.org/packages/79/f2/2f99e418fa31d7d73d23723d7fce0a4bba2d363ad0fb59ab973d78191ea3/comfyui_frontend_package-1.57.6-py3-none-any.whl";
-      hash = "sha256-WTrx15dnzvw1h8hi3Ts9kP8AUwxfgwcVIvj5gHwXU0Y=";
+      version = "1.59.6";
+      url = "https://files.pythonhosted.org/packages/60/07/4f1733de4ebf6cb42083d4e5864addea90b411b678db4f38d6b55d601b92/comfyui_frontend_package-1.59.6-py3-none-any.whl";
+      hash = "sha256-dWTnFtotHhImEvBnvP/abDubx2bzufjIX8RM8dnFT4U=";
     };
 
     workflowTemplates = {
-      version = "0.11.101";
-      url = "https://files.pythonhosted.org/packages/bb/b2/3861b3d803130ea92cf5c079fab88ca6b8cb6785d4a82227507852220adf/comfyui_workflow_templates-0.11.101-py3-none-any.whl";
-      hash = "sha256-zjMs0SZ84/ELgF7ZHc4d72nPxlt2pH2qCVTRORygqME=";
+      version = "0.11.111";
+      url = "https://files.pythonhosted.org/packages/9f/91/a7e31b98c985ae51921a5c4157d1b333ff7f30a12368612f3e6236304fc5/comfyui_workflow_templates-0.11.111-py3-none-any.whl";
+      hash = "sha256-dwykv+imoCECTljHaJcV9YKB2X1I2rkuwfqiWMNZKcM=";
     };
 
     workflowTemplatesCore = {
-      version = "0.3.392";
-      url = "https://files.pythonhosted.org/packages/ea/4a/afb588e9e43dfb7016ebe7f1eb9bb351174b75afd50c48a700a08212fedf/comfyui_workflow_templates_core-0.3.392-py3-none-any.whl";
-      hash = "sha256-Q4cPrmXPuy0gnjArZfrEm7rc7T2rUPGLnW3JV25UU0Y=";
+      version = "0.3.402";
+      url = "https://files.pythonhosted.org/packages/3e/ca/4e189f6706fbd46fd8dde74a3b45dd1b15713079b63ab8813084ee3279ef/comfyui_workflow_templates_core-0.3.402-py3-none-any.whl";
+      hash = "sha256-cixHo/SrntQjjHfHGXHDcNYIfBzxXvweXXABPWagwF0=";
     };
 
     workflowTemplatesJson = {
-      version = "0.1.127";
-      url = "https://files.pythonhosted.org/packages/08/92/d5c2c87ce7847c667df98d22b565aef3a4658dc5588e64649deeca510eb1/comfyui_workflow_templates_json-0.1.127-py3-none-any.whl";
-      hash = "sha256-o9xSq8OShG0wGg+hKeI6dwsuaDeZVd2UE/gUvdA+w/4=";
+      version = "0.1.137";
+      url = "https://files.pythonhosted.org/packages/cd/33/313389866a5060a32703b8c7d6df05f60bfd8890c231a7ede38cd515fe7c/comfyui_workflow_templates_json-0.1.137-py3-none-any.whl";
+      hash = "sha256-DKWxfBS/qeZU2j6UVqW0Y9IW/g0+bLVMQxSzISmo/4I=";
     };
 
     workflowTemplatesMediaApi = {
@@ -68,15 +68,15 @@
     };
 
     workflowTemplatesMediaAssets02 = {
-      version = "0.1.27";
-      url = "https://files.pythonhosted.org/packages/91/c2/7e12e783c461aa67376051d42d49ec522164411855ec64bec2ef92cff584/comfyui_workflow_templates_media_assets_02-0.1.27-py3-none-any.whl";
-      hash = "sha256-zEpHBgeEXe1tEkB++UtfL+1QCtAecnpgN83JEkqU+L8=";
+      version = "0.1.34";
+      url = "https://files.pythonhosted.org/packages/39/65/c2a0bd6786ab66ac6f43eb80cdaa91966b32c7205e4ab38169462eecec47/comfyui_workflow_templates_media_assets_02-0.1.34-py3-none-any.whl";
+      hash = "sha256-NVJSzKwylcTDnC6OkguUSoQlgOVfIxzEBu62l/d7GfY=";
     };
 
     embeddedDocs = {
-      version = "0.5.16";
-      url = "https://files.pythonhosted.org/packages/aa/73/565750a7eefe9ca0690aa855a48aaa4a00d71c6bb79886107e078be40030/comfyui_embedded_docs-0.5.16-py3-none-any.whl";
-      hash = "sha256-W+qE7qadY3DDe3Jel+2b43KaQXtB0OF6d3CQAcuVm5Y=";
+      version = "0.5.17";
+      url = "https://files.pythonhosted.org/packages/aa/40/2f7abe41d897d2457e39107038ccec5247f9860e027c7f07ae89832fd781/comfyui_embedded_docs-0.5.17-py3-none-any.whl";
+      hash = "sha256-LodE8MXJWLNsivA2oMVUJRc6sf3k/dCzCwtaUNfm9JU=";
     };
 
     manager = {
@@ -92,18 +92,14 @@
     # (issue #66), so prefer the platform wheels where they exist and keep the
     # any-wheel as the macOS fallback.
     comfyKitchen = {
-      version = "0.2.40";
+      version = "0.2.41";
       any = {
-        url = "https://files.pythonhosted.org/packages/9c/2e/1c6c621a1cd2ba89ae12fe99e095faa50986c0e6485461170732adfcfa6d/comfy_kitchen-0.2.40-py3-none-any.whl";
-        hash = "sha256-5YNPLOmTyNXqjAFlAVfGOXQrWijssNlSU3d/MbUkgJk=";
+        url = "https://files.pythonhosted.org/packages/98/50/25c120039731b874daeec5aa771e0787a8acd074aeb2a3354e005a91f067/comfy_kitchen-0.2.41-py3-none-any.whl";
+        hash = "sha256-Gb3X+KqjXFEu9pOTA43cpR8DC8q/anaU/fFmC8roxmo=";
       };
       linuxX86_64 = {
-        url = "https://files.pythonhosted.org/packages/5d/40/1871ee8c58eeef8d15cbf49a461eba0775303f2d9eb34c11af7c29e455c1/comfy_kitchen-0.2.40-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-        hash = "sha256-63JmZMdyGJ5uznQodkh/E0mWWAi4VHQnkOkAHbt8D50=";
-      };
-      linuxAarch64 = {
-        url = "https://files.pythonhosted.org/packages/48/51/5944dd2e8b78c475173eb4afcaa46c07f0b5c68df2f7d6cd94823017aa5c/comfy_kitchen-0.2.40-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl";
-        hash = "sha256-O9WWSCpPaacmhFznX6dRiWzn5cLSEO06MHlOoXhxvrs=";
+        url = "https://files.pythonhosted.org/packages/11/8b/672ecbe36e5e59c559fb8f7ffcce935e283184b08a88313da99d3d3cc0d9/comfy_kitchen-0.2.41-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+        hash = "sha256-yhbUxPTN2Pt2r3JhufzEWWshEVEQd9181/SIS18mhq8=";
       };
     };
 

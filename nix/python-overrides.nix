@@ -955,6 +955,21 @@ lib.optionalAttrs useCuda {
       prev.av;
 }
 
+# einops declares Jupyter/nbconvert as test-only inputs for notebook tests,
+# while nixpkgs already disables the scripts/ directory containing those tests.
+# Drop them here so ComfyUI doesn't build the entire Jupyter stack just to test einops.
+// lib.optionalAttrs (prev ? einops) {
+  einops = prev.einops.overridePythonAttrs (old: {
+    nativeCheckInputs = builtins.filter (
+      dep:
+      let
+        name = lib.getName dep;
+      in
+      !(name == "jupyter" || lib.hasSuffix "-jupyter" name || name == "nbconvert" || lib.hasSuffix "-nbconvert" name)
+    ) (old.nativeCheckInputs or [ ]);
+  });
+}
+
 # Disable tests for open-clip-torch (they hang waiting for model downloads)
 // lib.optionalAttrs (prev ? open-clip-torch) {
   open-clip-torch = prev.open-clip-torch.overridePythonAttrs (old: {
@@ -989,6 +1004,36 @@ lib.optionalAttrs useCuda {
 // lib.optionalAttrs (prev ? inline-snapshot) {
   inline-snapshot = prev.inline-snapshot.overridePythonAttrs (_old: {
     doCheck = false;
+  });
+}
+
+# portalocker's multiprocessing lock tests use a hard-coded 1.5-second deadline.
+# Under load in the Nix sandbox, both parameterizations can time out even
+# when the rest of the suite passes. Keep all other portalocker tests enabled.
+// lib.optionalAttrs (prev ? portalocker) {
+  portalocker = prev.portalocker.overridePythonAttrs (old: {
+    disabledTests = (old.disabledTests or [ ]) ++ [ "test_shared_processes" ];
+  });
+}
+
+# pydevd's console test tries to connect to a local server and can fail with
+# ConnectionRefusedError inside the Nix sandbox. Keep the other checks enabled.
+// lib.optionalAttrs (prev ? pydevd) {
+  pydevd = prev.pydevd.overridePythonAttrs (old: {
+    disabledTests = (old.disabledTests or [ ]) ++ [ "test_server" ];
+  });
+}
+
+# narwhals' nixpkgs checks include every optional backend in nativeCheckInputs.
+# This pulls the sqlframe -> pytest-postgresql -> psycopg -> pproxy -> asyncssh
+# test-only chain into ComfyUI's build (asyncssh's SFTP tests alone take 25m).
+# Skip narwhals' optional-backend tests and do not build their check inputs;
+# runtime dependencies and the package's build-system remain unchanged.
+// lib.optionalAttrs (prev ? narwhals) {
+  narwhals = prev.narwhals.overridePythonAttrs (_old: {
+    doCheck = false;
+    doInstallCheck = false;
+    nativeCheckInputs = [ ];
   });
 }
 
@@ -1077,7 +1122,12 @@ lib.optionalAttrs useCuda {
 # Disable failing timm test (torch dynamo/inductor test needs setuptools at runtime)
 // lib.optionalAttrs (prev ? timm) {
   timm = prev.timm.overridePythonAttrs (old: {
-    disabledTests = (old.disabledTests or [ ]) ++ [ "test_kron" ];
+    disabledTests = (old.disabledTests or [ ]) ++ [
+      "test_kron"
+      # CPU bf16 backward is unsupported by oneDNN on some x86-64 systems;
+      # all eight cpu-dtype1 parameterizations fail in the Nix build sandbox.
+      "test_naflex_rope_aug_configuration"
+    ];
     # test_optim needs setuptools at runtime (torch dynamo/inductor)
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
       final.setuptools
