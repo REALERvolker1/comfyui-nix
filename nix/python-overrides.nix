@@ -1032,6 +1032,19 @@ lib.optionalAttrs useCuda {
   });
 }
 
+# Astropy already marks its SAMP standard-profile integration tests as flaky
+# in CI. The local hub/client RPC test can time out under Nix build load.
+# Exclude only the reported failing node, not the astronomy/numerical tests.
+// lib.optionalAttrs (prev ? astropy) {
+  astropy = prev.astropy.overridePythonAttrs (old: {
+    disabledTestPaths =
+      (old.disabledTestPaths or [ ])
+      ++ lib.optionals (old.version == "8.0.0") [
+        "${final.python.sitePackages}/astropy/samp/tests/test_standard_profile.py::TestStandardProfile::test_main"
+      ];
+  });
+}
+
 # pydevd's console test tries to connect to a local server and can fail with
 # ConnectionRefusedError inside the Nix sandbox. Keep the other checks enabled.
 // lib.optionalAttrs (prev ? pydevd) {
