@@ -1016,6 +1016,20 @@ lib.optionalAttrs useCuda {
   });
 }
 
+# httpcore2 2.13.1 uses 10ms cancellation deadlines in its tests, which can
+# expire before the intended cancellation point under parallel build load.
+# Give the tests more time without disabling checks or changing runtime code.
+# Revisit this workaround when nixpkgs updates httpcore2.
+// lib.optionalAttrs (prev ? httpcore2 && prev.httpcore2.version == "2.13.1") {
+  httpcore2 = prev.httpcore2.overridePythonAttrs (old: {
+    # The original preCheck returns to the repository root via popd.
+    preCheck = (old.preCheck or "") + ''
+      substituteInPlace tests/httpcore2/test_cancellations.py \
+        --replace-fail 'move_on_after(0.01)' 'move_on_after(0.2)'
+    '';
+  });
+}
+
 # pydevd's console test tries to connect to a local server and can fail with
 # ConnectionRefusedError inside the Nix sandbox. Keep the other checks enabled.
 // lib.optionalAttrs (prev ? pydevd) {
