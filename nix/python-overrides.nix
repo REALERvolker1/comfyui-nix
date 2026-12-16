@@ -1465,3 +1465,11 @@ final: prev:
     };
   };
 }
+
+# Jeepney imports its optional Trio backend during pythonImportsCheck.
+# nixpkgs normally supplies Trio (and hence outcome) through nativeCheckInputs.
+// lib.optionalAttrs (prev ? jeepney) {
+  jeepney = prev.jeepney.overridePythonAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.trio ];
+  });
+}
