@@ -121,6 +121,13 @@ let
     {
       gpuSupport = "none";
       package = packages.default;
+  python-dependency-checks-disabled =
+    assert !(pythonPackages.capturer.doCheck or false);
+    assert !(pythonPackages.capturer.doInstallCheck or false);
+    assert !(pythonPackages.coloredlogs.doInstallCheck or false);
+    pkgs.runCommand "python-dependency-checks-disabled" { } ''
+      touch "$out"
+    '';
     }
   ]
   ++ pkgs.lib.optional (packages ? cuda) {

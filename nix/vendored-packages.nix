@@ -81,6 +81,13 @@ let
     hash = versions.vendored.workflowTemplatesMediaAssets02.hash;
   };
 
+  workflowTemplatesMediaAssets03 = mkWheel {
+    pname = "comfyui-workflow-templates-media-assets-03";
+    version = versions.vendored.workflowTemplatesMediaAssets03.version;
+    url = versions.vendored.workflowTemplatesMediaAssets03.url;
+    hash = versions.vendored.workflowTemplatesMediaAssets03.hash;
+  };
+
   # comfy-angle ships platform-specific wheels (native libEGL/libGLESv2).
   # No wheel exists for x86_64-darwin; consumers must handle null.
   angleWheel =
@@ -156,6 +163,7 @@ rec {
       workflowTemplatesMediaOther
       workflowTemplatesMediaAssets01
       workflowTemplatesMediaAssets02
+      workflowTemplatesMediaAssets03
     ];
   };
 
@@ -175,6 +183,8 @@ rec {
       chardet
       gitpython
       huggingface-hub
+      nh3
+      packaging
       pygithub
       rich
       toml
@@ -196,7 +206,7 @@ rec {
           (old.postInstall or "")
           + pkgs.lib.optionalString (pkgs.stdenv.isDarwin && pkgs.stdenv.hostPlatform.isAarch64) ''
             # PyTorch 2.5.1 schema inference accepts typing.List, not PEP 585 list.
-            for module in conv3d group_norm_pad3d na sol_attn; do
+            for module in conv3d group_norm_pad3d na sol_attn vsa2_attn; do
               substituteInPlace "$out/${python.sitePackages}/comfy_kitchen/backends/eager/$module.py" \
                 --replace-fail 'import torch' 'from typing import List
             import torch' \

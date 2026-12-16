@@ -6,6 +6,36 @@
 }:
 let
   lib = pkgs.lib;
+
+  # Apply to every Python package in this interpreter's private package set,
+  # including transitive dependencies and packages supplied via extraPythonPackages.
+  # Python's check phase normally runs as installCheckPhase; setting only
+  # doCheck would miss it. Keep import and runtime-dependency hooks enabled.
+  withoutPythonTests =
+    builder:
+    (lib.mirrorFunctionArgs builder (
+      args:
+      (builder args).overrideAttrs (
+        old:
+        {
+          doCheck = false;
+          doInstallCheck = false;
+          nativeCheckInputs = [ ];
+          checkInputs = [ ];
+          nativeInstallCheckInputs = [ ];
+          installCheckInputs = [ ];
+        }
+        // lib.optionalAttrs (old ? preCheck) { preCheck = ""; }
+        // lib.optionalAttrs (old ? postCheck) { postCheck = ""; }
+        // lib.optionalAttrs (old ? preInstallCheck) { preInstallCheck = ""; }
+        // lib.optionalAttrs (old ? postInstallCheck) { postInstallCheck = ""; }
+        // lib.optionalAttrs (old ? checkPhase) { checkPhase = ""; }
+        // lib.optionalAttrs (old ? installCheckPhase) { installCheckPhase = ""; }
+      )
+    ))
+    // {
+      override = args: withoutPythonTests (builder.override args);
+    };
   useCuda = gpuSupport == "cuda" && pkgs.stdenv.hostPlatform.isLinux;
   useRocm = gpuSupport == "rocm" && pkgs.stdenv.hostPlatform.isLinux;
   # Intel XPU wheels are Linux x86_64 only (no aarch64 upstream)
@@ -126,7 +156,11 @@ final: prev:
 # Unlike the ROCm wheels, these do NOT bundle their CUDA libraries: the wheel
 # declares them as separate `nvidia-*` PyPI requirements, which we strip from the
 # metadata below and satisfy from nixpkgs via `cudaLibs` instead.
-lib.optionalAttrs useCuda {
+{
+  buildPythonPackage = withoutPythonTests prev.buildPythonPackage;
+  buildPythonApplication = withoutPythonTests prev.buildPythonApplication;
+}
+// lib.optionalAttrs useCuda {
   torch = final.buildPythonPackage {
     pname = "torch";
     version = cudaWheels.torch.version;

@@ -156,7 +156,7 @@ let
     aiohttp>=3.11.8
     yarl>=1.18.0
     SQLAlchemy>=2.0.0
-    av>=17.0.0
+    av>=17.1.0
     simpleeval>=1.0.0
     # Prevent ComfyUI-Manager from trying to "restore" vendored packages
     # Use exact pinning to ensure reproducibility
@@ -485,6 +485,14 @@ let
             # Create directory structure (idempotent)
             mkdir -p "$BASE_DIR"/{models,output,input,user,custom_nodes,temp,web}
             mkdir -p "$BASE_DIR/web/extensions"
+
+            # Install an editable low-VRAM Ming starter workflow once; never overwrite user edits.
+            mkdir -p "$BASE_DIR/user/default/workflows"
+            MING_WORKFLOW="$BASE_DIR/user/default/workflows/Ming Image 0.2 Design (W4A8).json"
+            if [[ ! -e "$MING_WORKFLOW" && ! -L "$MING_WORKFLOW" ]]; then
+              cp ${../src/workflows/ming-image-0.2-design-w4a8.json} "$MING_WORKFLOW"
+              chmod u+w "$MING_WORKFLOW"
+            fi
             mkdir -p "$BASE_DIR/models"/{checkpoints,loras,vae,controlnet,embeddings,upscale_models,clip,clip_vision,diffusion_models,text_encoders,unet,configs,diffusers,vae_approx,gligen,hypernetworks,photomaker,style_models,classifiers,t2i_adapter,audio_encoders,background_removal,detection,frame_interpolation,geometry_estimation,latent_upscale_models,model_patches,optical_flow}
 
             # Expose base dir for custom nodes that need a writable location (Nix store is read-only)
@@ -854,6 +862,7 @@ let
         # with a system CUDA toolkit can export these before launch.
         # See: https://github.com/utensils/comfyui-nix/issues/60
         export TRITON_PTXAS_PATH="''${TRITON_PTXAS_PATH:-${cudaPackages.cuda_nvcc}/bin/ptxas}"
+        export TRITON_PTXAS_BLACKWELL_PATH="''${TRITON_PTXAS_BLACKWELL_PATH:-${cudaPackages.cuda_nvcc}/bin/ptxas}"
         export TRITON_LIBDEVICE_PATH="''${TRITON_LIBDEVICE_PATH:-${cudaPackages.cuda_nvcc}/nvvm/libdevice/libdevice.10.bc}"
         export TRITON_CUDACRT_PATH="''${TRITON_CUDACRT_PATH:-${cudaPackages.cuda_cudart}/include}"
         export TRITON_CUDART_PATH="''${TRITON_CUDART_PATH:-${cudaPackages.cuda_cudart}/include}"
