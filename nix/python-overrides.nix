@@ -1473,3 +1473,11 @@ final: prev:
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.trio ];
   });
 }
+
+# iopath imports Protocol from typing_extensions at runtime. With checks
+# disabled, torch no longer supplies it indirectly through nativeCheckInputs.
+// lib.optionalAttrs (prev ? iopath) {
+  iopath = prev.iopath.overridePythonAttrs (old: {
+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ final.typing-extensions ];
+  });
+}
