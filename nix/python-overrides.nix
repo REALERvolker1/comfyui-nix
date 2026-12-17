@@ -1477,7 +1477,16 @@ final: prev:
 # iopath imports Protocol from typing_extensions at runtime. With checks
 # disabled, torch no longer supplies it indirectly through nativeCheckInputs.
 // lib.optionalAttrs (prev ? iopath) {
-  iopath = prev.iopath.overridePythonAttrs (old: {
-    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ final.typing-extensions ];
-  });
+  iopath = prev.iopath.overridePythonAttrs (
+    old:
+    let
+      propagated = old.propagatedBuildInputs or [ ];
+      hasTypingExtensions = lib.any (
+        dep: lib.elem (dep.pname or "") [ "typing-extensions" "typing_extensions" ]
+      ) (propagated ++ (old.dependencies or [ ]));
+    in
+    lib.optionalAttrs (!hasTypingExtensions) {
+      propagatedBuildInputs = propagated ++ [ final.typing-extensions ];
+    }
+  );
 }
