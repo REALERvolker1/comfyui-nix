@@ -1287,6 +1287,26 @@ final: prev:
   };
 }
 
+# ONNX Runtime 1.32.0 fails the OpenVINO context export case with embedding
+# disabled. Filter only that parameter on the native build behind the wheel.
+// lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux" && prev ? onnxruntime) {
+  onnxruntime = prev.onnxruntime.override (args: {
+    onnxruntime = args.onnxruntime.overrideAttrs (
+      old:
+      lib.optionalAttrs (old.version == "1.32.0") {
+        env = (old.env or { }) // {
+          GTEST_FILTER =
+            let
+              filter = old.env.GTEST_FILTER or "*";
+              separator = if lib.hasInfix "-" filter then ":" else "-";
+            in
+            "${filter}${separator}OVEP_Tests/OVEPOVIRModelsExportEPContextTests.ExportEpCtxFromOVIRModel/embed_off";
+        };
+      }
+    );
+  });
+}
+
 # insightface - override to remove mxnet dependency for cross-platform support
 # MXNet is only used for one CLI command (rec_add_mask_param.py) which we don't need.
 # Face analysis uses ONNX Runtime which works on all platforms including macOS.
@@ -1365,7 +1385,8 @@ final: prev:
 
   # Segment Anything Model 2 (SAM 2) - not in nixpkgs
   sam2 = final.buildPythonPackage {
-    pname = "sam2";
+    # Upstream publishes SAM-2 but imports it as sam2.
+    pname = "sam-2";
     version = versions.vendored.sam2.version;
     format = "pyproject";
 
