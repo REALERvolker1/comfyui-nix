@@ -225,17 +225,17 @@
     # Linux x86_64 CUDA 13.0
     cu130 = {
       torch = {
-        version = "2.14.1";
+        version = "2.14.1+cu130";
         url = "https://download.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-OnjqCk1mBcHjUbM6uKq+RN24FSOc7ADMb4VVXSbApaU=";
       };
       torchvision = {
-        version = "0.29.1";
+        version = "0.29.1+cu130";
         url = "https://download.pytorch.org/whl/cu130/torchvision-0.29.1%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-R/AArLJEmygdQ3B8kBFqMMf6ACx/e79pdrzCVi3VeHs=";
       };
       torchaudio = {
-        version = "2.11.0";
+        version = "2.11.0+cu130";
         url = "https://download.pytorch.org/whl/cu130/torchaudio-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-6cB8/atpFFQJL/EtId0UB6S7itCB048iLPb89qvMGMg=";
       };
@@ -243,17 +243,17 @@
     # Linux x86_64 ROCm 7.1
     rocm71 = {
       torch = {
-        version = "2.12.1";
+        version = "2.12.1+rocm7.1";
         url = "https://download.pytorch.org/whl/rocm7.1/torch-2.12.1%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-DxO8wPSfCAPK0a/Letkwl9U7MFmxOpwphVA1EaFz6N8=";
       };
       torchvision = {
-        version = "0.27.1";
+        version = "0.27.1+rocm7.1";
         url = "https://download.pytorch.org/whl/rocm7.1/torchvision-0.27.1%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-EqmLgjiu2e7cUDB4XgHKS/h9KJTMMa+uNeqUqty9fFM=";
       };
       torchaudio = {
-        version = "2.11.0";
+        version = "2.11.0+rocm7.1";
         url = "https://download.pytorch.org/whl/rocm7.1/torchaudio-2.11.0%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-Mjo6L02loPwCrerskaAGitEuXS0oHoigl5vhPA4Iewk=";
       };
@@ -270,17 +270,17 @@
     # gfx1151 works on a STABLE channel — no nightly / TheRock runtime needed.
     rocm72 = {
       torch = {
-        version = "2.14.1";
+        version = "2.14.1+rocm7.2";
         url = "https://download.pytorch.org/whl/rocm7.2/torch-2.14.1%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-u5dlN83aOOxV7RhFLK5636Y2op0WCbuOl/6OW2pSh3g=";
       };
       torchvision = {
-        version = "0.29.1";
+        version = "0.29.1+rocm7.2";
         url = "https://download.pytorch.org/whl/rocm7.2/torchvision-0.29.1%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-5ghqFc5kY2GY2UmnnxSnN/VAvFk3NgLC9Hmvs81aQGQ=";
       };
       torchaudio = {
-        version = "2.11.0";
+        version = "2.11.0+rocm7.2";
         url = "https://download.pytorch.org/whl/rocm7.2/torchaudio-2.11.0%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-kijhxTTQTYD6e0YgX0SNqUf9BvVXO6hgLwQbUE7bNZY=";
       };
@@ -296,17 +296,17 @@
     # propagatedBuildInputs of torch in python-overrides.nix.
     xpu = {
       torch = {
-        version = "2.14.1";
+        version = "2.14.1+xpu";
         url = "https://download.pytorch.org/whl/xpu/torch-2.14.1%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-KViVg3vhs0oPUT4Y4LygC+soqF2u5z7CdzSoZt2WyjE=";
       };
       torchvision = {
-        version = "0.29.1";
+        version = "0.29.1+xpu";
         url = "https://download.pytorch.org/whl/xpu/torchvision-0.29.1%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-e7gs+PvOf4a2zi9kc01Orp3o3CrdKvJDk4CH9kEe/k8=";
       };
       torchaudio = {
-        version = "2.11.0";
+        version = "2.11.0+xpu";
         url = "https://download.pytorch.org/whl/xpu/torchaudio-2.11.0%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
         hash = "sha256-L7h8rntpua+EosqFksBy3H52o4UZ1KFXQc8rKMDevV4=";
       };
