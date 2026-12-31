@@ -6,7 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![NixOS](https://img.shields.io/badge/NixOS-unstable-blue.svg?logo=nixos)](https://nixos.org)
 
-A slightly opinionated, pure Nix flake for [ComfyUI] with Python 3.12 and curated custom nodes. Supports macOS (Apple Silicon) and Linux.
+A slightly opinionated, pure Nix flake for [ComfyUI] with Python 3.13 and curated custom nodes. Supports macOS (Apple Silicon) and Linux.
+
+Upgrading from Python 3.12 creates a new site-packages directory in the existing Manager venv. Reinstall any manually added Python dependencies for 3.13. Apple Silicon wheels require macOS 14 or later.
 
 <p align="center">
   <img src="comfyui-demo.gif" alt="ComfyUI Demo" />
@@ -227,7 +229,7 @@ A non-blocking async download node with WebSocket progress updates. Download mod
 
 ### ComfyUI Impact Pack
 
-[Impact Pack] (v8.28) - Detection, segmentation, and more. _License: GPL-3.0_
+[Impact Pack] (v9.6.1) - Detection, segmentation, and more. _License: GPL-3.0_
 
 - **SAM (Segment Anything Model)** - Meta AI's segmentation models
 - **SAM2** - Next-generation segmentation
@@ -236,7 +238,7 @@ A non-blocking async download node with WebSocket progress updates. Download mod
 
 ### rgthree-comfy
 
-[rgthree-comfy] (v1.0.2607232129) - Quality of life nodes. _License: MIT_
+[rgthree-comfy] (v1.0.2612152349) - Quality of life nodes. _License: MIT_
 
 - **Reroute nodes** - Better workflow organization
 - **Context nodes** - Pass multiple values through a single connection
@@ -336,7 +338,8 @@ Add ComfyUI as a package in your system configuration:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    comfyui-nix.url = "github:utensils/comfyui-nix";
+    # Keep ComfyUI on its tested nixpkgs revision independently of the host.
+    comfyui-nix.url = "github:REALERvolker1/comfyui-nix";
   };
 
   outputs = { nixpkgs, comfyui-nix, ... }: {
@@ -649,7 +652,7 @@ nix run .#buildDockerXpu   # Intel XPU
 ## Development
 
 ```bash
-nix develop              # Dev shell with Python 3.12, ruff, pyright
+nix develop              # Dev shell with Python 3.13, ruff, pyright
 nix flake check          # Run all checks (build, lint, type-check, nixfmt)
 nix run .#update         # Check for ComfyUI updates
 ```

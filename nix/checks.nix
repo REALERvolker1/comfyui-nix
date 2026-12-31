@@ -254,6 +254,7 @@ let
         backend = "cuda";
         removedRequirements = [
           "cuda-bindings"
+          "cuda-toolkit"
           "nvidia-"
           "triton"
         ];

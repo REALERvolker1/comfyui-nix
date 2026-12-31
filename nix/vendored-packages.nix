@@ -88,6 +88,13 @@ let
     hash = versions.vendored.workflowTemplatesMediaAssets03.hash;
   };
 
+  workflowTemplatesMediaAssets04 = mkWheel {
+    pname = "comfyui-workflow-templates-media-assets-04";
+    version = versions.vendored.workflowTemplatesMediaAssets04.version;
+    url = versions.vendored.workflowTemplatesMediaAssets04.url;
+    hash = versions.vendored.workflowTemplatesMediaAssets04.hash;
+  };
+
   # comfy-angle ships platform-specific wheels (native libEGL/libGLESv2).
   # No wheel exists for x86_64-darwin; consumers must handle null.
   angleWheel =
@@ -142,6 +149,18 @@ let
     };
 in
 rec {
+  colour-science = mkWheel {
+    pname = "colour-science";
+    inherit (versions.vendored.colour-science) version url hash;
+    propagatedBuildInputs = with python.pkgs; [ numpy ];
+  };
+
+  pyloudnorm = mkWheel {
+    pname = "pyloudnorm";
+    inherit (versions.vendored.pyloudnorm) version url hash;
+    propagatedBuildInputs = with python.pkgs; [ numpy scipy ];
+  };
+
   comfyuiFrontendPackage = mkWheel {
     pname = "comfyui-frontend-package";
     version = versions.vendored.frontendPackage.version;
@@ -164,6 +183,7 @@ rec {
       workflowTemplatesMediaAssets01
       workflowTemplatesMediaAssets02
       workflowTemplatesMediaAssets03
+      workflowTemplatesMediaAssets04
     ];
   };
 
@@ -195,25 +215,11 @@ rec {
     ];
   };
 
-  comfyKitchen =
-    (mkNativeWheel {
-      pname = "comfy-kitchen";
-      version = versions.vendored.comfyKitchen.version;
-      inherit (selectPlatformWheel versions.vendored.comfyKitchen) url hash;
-    }).overrideAttrs
-      (old: {
-        postInstall =
-          (old.postInstall or "")
-          + pkgs.lib.optionalString (pkgs.stdenv.isDarwin && pkgs.stdenv.hostPlatform.isAarch64) ''
-            # PyTorch 2.5.1 schema inference accepts typing.List, not PEP 585 list.
-            for module in conv3d group_norm_pad3d na sol_attn vsa2_attn; do
-              substituteInPlace "$out/${python.sitePackages}/comfy_kitchen/backends/eager/$module.py" \
-                --replace-fail 'import torch' 'from typing import List
-            import torch' \
-                --replace-fail 'list[' 'List['
-            done
-          '';
-      });
+  comfyKitchen = mkNativeWheel {
+    pname = "comfy-kitchen";
+    version = versions.vendored.comfyKitchen.version;
+    inherit (selectPlatformWheel versions.vendored.comfyKitchen) url hash;
+  };
 
   comfyAimdo = mkNativeWheel {
     pname = "comfy-aimdo";

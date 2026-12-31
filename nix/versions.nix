@@ -1,12 +1,24 @@
 {
   comfyui = {
-    version = "0.49.0";
-    releaseDate = "2026-12-15T01:20:26Z";
-    rev = "81ede5430d11d1b4020e8bf0d84fbf990896696e";
-    hash = "sha256-8ew1wqgDIgqUXKUAXRQ5+FZHdwvknhh82QBsMzGhPOM=";
+    version = "0.50.0";
+    releaseDate = "2026-12-23T23:44:35Z";
+    rev = "908b255d84823bcd8449ce149bdd1ef3706a6490";
+    hash = "sha256-gZmw9PeNw3ciwHGnoBujQWaExzGykNFVaAlV6dIWyY4=";
   };
 
   vendored = {
+    pyloudnorm = {
+      version = "0.2.0";
+      url = "https://files.pythonhosted.org/packages/aa/b6/65a49a05614b2548edbba3aab118f2ebe7441dfd778accdcdce9f6567f20/pyloudnorm-0.2.0-py3-none-any.whl";
+      hash = "sha256-m7aa+5BPWdAHp/m6PXXRb7iu7zXETW34Iqnxktac8T8=";
+    };
+
+    colour-science = {
+      version = "0.4.7";
+      url = "https://files.pythonhosted.org/packages/6d/9e/ce54e33f383d7e1432be9fb39557477779ccb155c60033c491609936dacf/colour_science-0.4.7-py3-none-any.whl";
+      hash = "sha256-/iOD2G5Qf8EaS1IG/zGnOZAx4NzlJ+IuwG7rSR1F2ac=";
+    };
+
     spandrel = {
       version = "0.4.2";
       url = "https://files.pythonhosted.org/packages/74/31/411ea965835534c43d4b98d451968354876e0e867ea1fd42669e4cca0732/spandrel-0.4.2-py3-none-any.whl";
@@ -14,27 +26,27 @@
     };
 
     frontendPackage = {
-      version = "1.61.21";
-      url = "https://files.pythonhosted.org/packages/6b/86/f9d88c4b94415b391f142571ed960ee48ac16fecce476542e84df16ab9c3/comfyui_frontend_package-1.61.21-py3-none-any.whl";
-      hash = "sha256-H12l4Y5HhvsJr0U+qSJJgXRJQ4NOuKtCKB7n34H8zSw=";
+      version = "1.62.3";
+      url = "https://files.pythonhosted.org/packages/47/6f/afcfd212e34b6c5aa2399763e4bbc3558aa2f4dba35de86583c6c92fcfae/comfyui_frontend_package-1.62.3-py3-none-any.whl";
+      hash = "sha256-Dydbmzvr7jOcC0P49Pqh+X7H1UY3DpGgjlpLTMeCaks=";
     };
 
     workflowTemplates = {
-      version = "0.11.135";
-      url = "https://files.pythonhosted.org/packages/2c/da/a354e5e72efe267f536ab3b1b2a7f2032fea30b182d60e2d30297fff2323/comfyui_workflow_templates-0.11.135-py3-none-any.whl";
-      hash = "sha256-HHGmfdVdz+VYy/pAQkNiFZWdNYxDK1U/pvQrLUM+eGE=";
+      version = "0.11.145";
+      url = "https://files.pythonhosted.org/packages/5a/ad/1616488249a73826aa7bba512458a599bbcbbbc786e39a9d82a7e78befeb/comfyui_workflow_templates-0.11.145-py3-none-any.whl";
+      hash = "sha256-NmNmAjyMMHorlbrn16VZrIqny3XwwpU7HxCi1KMdJIw=";
     };
 
     workflowTemplatesCore = {
-      version = "0.3.425";
-      url = "https://files.pythonhosted.org/packages/1d/ac/17a731edfd2b723b5006bb4cc2700d24421c31e9a4a35f6671527c16d105/comfyui_workflow_templates_core-0.3.425-py3-none-any.whl";
-      hash = "sha256-yyon6taplcSe0q9woTn5Y3owtn1C04En1wYuMROFgTc=";
+      version = "0.3.433";
+      url = "https://files.pythonhosted.org/packages/cb/78/40657e80eee2da7c8e6175e6a89406cae91750741ef942e0a3f1043f4b8e/comfyui_workflow_templates_core-0.3.433-py3-none-any.whl";
+      hash = "sha256-O9bYo6iLKuuP0shg3NUpH9ukU5+TbuToYYz0QasXepg=";
     };
 
     workflowTemplatesJson = {
-      version = "0.1.160";
-      url = "https://files.pythonhosted.org/packages/f8/0f/69f85bfc111debc07e4c1609b2c77f9efe7d07365cadb0541c4107283cae/comfyui_workflow_templates_json-0.1.160-py3-none-any.whl";
-      hash = "sha256-fX9xeAvG5oZS5Gs66Ua5bEl+VUKknBIne8my4d2Bfgs=";
+      version = "0.1.168";
+      url = "https://files.pythonhosted.org/packages/3b/de/45dcabd50cfe57fc1ccff98583385f2c1d800c632f399b834a99758ef875/comfyui_workflow_templates_json-0.1.168-py3-none-any.whl";
+      hash = "sha256-EaBjCDaTG4SQOubMZwv8sIte6GV2XklydGGYqrnrTQY=";
     };
 
     workflowTemplatesMediaApi = {
@@ -74,21 +86,27 @@
     };
 
     workflowTemplatesMediaAssets03 = {
-      version = "0.1.16";
-      url = "https://files.pythonhosted.org/packages/80/3f/87b4dbecba1cb472eef96bbec61964842ae67b1be997ab9457668edd2ec0/comfyui_workflow_templates_media_assets_03-0.1.16-py3-none-any.whl";
-      hash = "sha256-5zZBHkc8V0bw8r4Ra1gsYGPVjf91ysFzd3ro3faTYMY=";
+      version = "0.1.20";
+      url = "https://files.pythonhosted.org/packages/28/b4/6fe75a187fe3ecc2055f9037a3a1ac780655d4402b421eb9a8a0156506bf/comfyui_workflow_templates_media_assets_03-0.1.20-py3-none-any.whl";
+      hash = "sha256-LY9SBskkNDy7ECaVeN3u0UiTo6NovMgGv+6pr+SO/ek=";
+    };
+
+    workflowTemplatesMediaAssets04 = {
+      version = "0.1.2";
+      url = "https://files.pythonhosted.org/packages/5a/a9/45eeb37d141ac5309099d0b67f3d65172e87071e4a177e79694c3d35dbaa/comfyui_workflow_templates_media_assets_04-0.1.2-py3-none-any.whl";
+      hash = "sha256-/KVnVJ1CwgZnYbuzNuzyMDU3/hei5MQus52WC5VWF/U=";
     };
 
     embeddedDocs = {
-      version = "0.5.20";
-      url = "https://files.pythonhosted.org/packages/34/f4/a02982f526e0bda0ac595370623b328a1c9b8273175ab78dfa749a1f1f5e/comfyui_embedded_docs-0.5.20-py3-none-any.whl";
-      hash = "sha256-sfvLhBRIdK62klP10OLi1aoV+ZnGgI9a570MEdLHBDY=";
+      version = "0.5.21";
+      url = "https://files.pythonhosted.org/packages/d3/cf/75e9694b2193c520a04bad832f98e21768bafc95a0a008cb17e7046cd077/comfyui_embedded_docs-0.5.21-py3-none-any.whl";
+      hash = "sha256-T7RLRkMD6qODDIplVqw8pMzEMUPHE5lEK+hSnIkks3Q=";
     };
 
     manager = {
-      version = "4.6";
-      url = "https://files.pythonhosted.org/packages/26/ee/75cec8a98abb2dbe8d45743506d0778e0e0adaec18c680f7f0e331040524/comfyui_manager-4.6-py3-none-any.whl";
-      hash = "sha256-cI9IsS4Jsm6kNROQEHiIXj+xP1Xh+XLJ7BUQ852nD4A=";
+      version = "4.7";
+      url = "https://files.pythonhosted.org/packages/3c/3d/94bf70846d3087df7346450c50a703017c69f036320ecf5e945bcda101a9/comfyui_manager-4.7-py3-none-any.whl";
+      hash = "sha256-YDpGJnRjvTVrZbRmZNGdy7FX7P/CM36CFO2ivLfpKaU=";
     };
 
     # New ComfyUI core deps (not in nixpkgs).
@@ -98,18 +116,18 @@
     # (issue #66), so prefer the platform wheels where they exist and keep the
     # any-wheel as the macOS fallback.
     comfyKitchen = {
-      version = "0.2.44";
+      version = "0.2.45";
       any = {
-        url = "https://files.pythonhosted.org/packages/72/10/33a338ffa9b6403f3cadff7840b87f444dfdac8fadd381513be7d750eef4/comfy_kitchen-0.2.44-py3-none-any.whl";
-        hash = "sha256-WtxC770ofYAJzJBGemPWoKs1lVS3yPX4J06VsGbemCA=";
+        url = "https://files.pythonhosted.org/packages/a1/75/85c7892fc46df861413b2abee709a58b3df9be2a7acf56ce588c0d619c4c/comfy_kitchen-0.2.45-py3-none-any.whl";
+        hash = "sha256-taQh96vZmzqt+8TC9axHOSsrZW/haZ6Q+uhiIz2he/E=";
       };
       linuxX86_64 = {
-        url = "https://files.pythonhosted.org/packages/5d/57/aac799a68e0943af503aa544905a340081192e6d8620e6e1f2662559d181/comfy_kitchen-0.2.44-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-        hash = "sha256-E+oLIlUn/3HownfIVS9vFPADY2Ptj1hU49GcAzWeURU=";
+        url = "https://files.pythonhosted.org/packages/b2/da/8a9948ca4fe3f9307e8cd3bd71f8aec6a85ac301d49f3aae3af5e7dbfc4b/comfy_kitchen-0.2.45-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+        hash = "sha256-QIDxfXrDY5gRlOINyTwO9BqI6UFJzO8ywAKxyGA+Ty4=";
       };
       linuxAarch64 = {
-        url = "https://files.pythonhosted.org/packages/ef/ba/0b28fcc2ff93f918772263128ecc6e0b52a2f342a57aa0c75c006e6bb0db/comfy_kitchen-0.2.44-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl";
-        hash = "sha256-jMlIM2jaSLZCU8OWm8yoIe3YR0wiBlBOcXRVPJbhHnE=";
+        url = "https://files.pythonhosted.org/packages/0c/ec/1c624b4c90db4920cefec15fe9c06ba55093012d23b6455013f3f74f29ec/comfy_kitchen-0.2.45-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl";
+        hash = "sha256-cGcL/OQgST5EfknFbDk7oxeD4WpiPNuFh7Xlq9TILAM=";
       };
     };
 
@@ -185,60 +203,59 @@
   # Pre-built PyTorch wheels from pytorch.org
   # These avoid compiling PyTorch from source (which requires 30-60GB RAM)
   # CUDA wheels bundle CUDA libraries, so no separate CUDA toolkit needed at runtime
-  # macOS wheels use PyTorch 2.5.1 to avoid MPS issues on macOS 26 (Tahoe)
+
   pytorchWheels = {
-    # macOS Apple Silicon (arm64) - PyTorch 2.5.1 (2.9.x has MPS bugs on macOS 26)
     darwinArm64 = {
       torch = {
-        version = "2.5.1";
-        url = "https://download.pytorch.org/whl/cpu/torch-2.5.1-cp312-none-macosx_11_0_arm64.whl";
-        hash = "sha256-jHEt9hEBlk6xGRCoRlFAEfC29ZIMVdv1Z7/4o0Fj1bE=";
+        version = "2.14.1";
+        url = "https://download.pytorch.org/whl/cpu/torch-2.14.1-cp313-cp313-macosx_14_0_arm64.whl";
+        hash = "sha256-gnYsdScHnx4Xp3FoQ2LtUUAOO8cpQt8wIX5A8nxoFtc=";
       };
       torchvision = {
-        version = "0.20.1";
-        url = "https://download.pytorch.org/whl/cpu/torchvision-0.20.1-cp312-cp312-macosx_11_0_arm64.whl";
-        hash = "sha256-GjElb/lF1k8Aa7MGgTp8laUx/ha/slNcg33UwQRTPXo=";
+        version = "0.29.1";
+        url = "https://download.pytorch.org/whl/cpu/torchvision-0.29.1-cp313-cp313-macosx_14_0_arm64.whl";
+        hash = "sha256-sLPedvLuVni3lQuplxz3LZxYh815k9theIVS83Fob+0=";
       };
       torchaudio = {
-        version = "2.5.1";
-        url = "https://download.pytorch.org/whl/cpu/torchaudio-2.5.1-cp312-cp312-macosx_11_0_arm64.whl";
-        hash = "sha256-8cv9/Ru9++conUenTzb/bF2HwyBWBiAv71p/tpP2HPA=";
+        version = "2.11.0";
+        url = "https://download.pytorch.org/whl/cpu/torchaudio-2.11.0-cp313-cp313-macosx_12_0_arm64.whl";
+        hash = "sha256-4/lpap7x1JrMRSFZsFI3DGNkBtBy6djxCJX9qHtZHqk=";
       };
     };
     # Linux x86_64 CUDA 13.0
     cu130 = {
       torch = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/cu130/torch-2.10.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-hY8MvMeNcm/qlJnrNGT6qYOS+gk4RaMmIgm9Imt4RNY=";
+        version = "2.14.1";
+        url = "https://download.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-OnjqCk1mBcHjUbM6uKq+RN24FSOc7ADMb4VVXSbApaU=";
       };
       torchvision = {
-        version = "0.25.0";
-        url = "https://download.pytorch.org/whl/cu130/torchvision-0.25.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-wvXjjwzVeieW5FA8DxM2XeugHbwWfvgg8L7sfKlvXy4=";
+        version = "0.29.1";
+        url = "https://download.pytorch.org/whl/cu130/torchvision-0.29.1%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-R/AArLJEmygdQ3B8kBFqMMf6ACx/e79pdrzCVi3VeHs=";
       };
       torchaudio = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/cu130/torchaudio-2.10.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-7Vc+cxm6mm4Te0iV7d9Mn81CS7ThCmKSZ9ZLVazFf7s=";
+        version = "2.11.0";
+        url = "https://download.pytorch.org/whl/cu130/torchaudio-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-6cB8/atpFFQJL/EtId0UB6S7itCB048iLPb89qvMGMg=";
       };
     };
     # Linux x86_64 ROCm 7.1
     rocm71 = {
       torch = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/rocm7.1/torch-2.10.0%2Brocm7.1-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-AI7g13u4tfn07h8AISAZxGGRcePEGV3lbyUzMbO8Mg0=";
+        version = "2.12.1";
+        url = "https://download.pytorch.org/whl/rocm7.1/torch-2.12.1%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-DxO8wPSfCAPK0a/Letkwl9U7MFmxOpwphVA1EaFz6N8=";
       };
       torchvision = {
-        version = "0.25.0";
-        url = "https://download.pytorch.org/whl/rocm7.1/torchvision-0.25.0%2Brocm7.1-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-iuo929t0gB0zdFd6ELPwTUmJfCet0jXLJTE99uZbGSk=";
+        version = "0.27.1";
+        url = "https://download.pytorch.org/whl/rocm7.1/torchvision-0.27.1%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-EqmLgjiu2e7cUDB4XgHKS/h9KJTMMa+uNeqUqty9fFM=";
       };
       torchaudio = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/rocm7.1/torchaudio-2.10.0%2Brocm7.1-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-pUuMH2HeAbGrlGWJqgFYId0RCTVEcCJJ0gq6VpE8aLs=";
+        version = "2.11.0";
+        url = "https://download.pytorch.org/whl/rocm7.1/torchaudio-2.11.0%2Brocm7.1-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-Mjo6L02loPwCrerskaAGitEuXS0oHoigl5vhPA4Iewk=";
       };
     };
     # Linux x86_64 ROCm 7.2
@@ -246,7 +263,7 @@
     # WHY: ROCm 7.2 is the first STABLE release whose HSA runtime
     # (Runtime Ext 1.15) + `gfx11-generic` ISA target actually run on
     # gfx1151 (Strix Halo / Ryzen AI MAX 395). The rocm71 wheels above
-    # (torch 2.10.0) DO ship gfx1151 code objects, but the 7.1 HSA runtime
+    # previously shipped gfx1151 code objects, but the 7.1 HSA runtime
     # SEGVs in QueueCreate at the very first kernel launch on this iGPU
     # (verified on real hardware: halogen stopped, GTT free, firmware fixed —
     # still crashes). 7.2 fixes it with self-contained manylinux wheels, so
@@ -254,18 +271,18 @@
     rocm72 = {
       torch = {
         version = "2.14.1";
-        url = "https://download.pytorch.org/whl/rocm7.2/torch-2.14.1%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-/DXkj9gzKfXWCrkllR0Tjttab86EMjYAcDY3+8aTVBw=";
+        url = "https://download.pytorch.org/whl/rocm7.2/torch-2.14.1%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-u5dlN83aOOxV7RhFLK5636Y2op0WCbuOl/6OW2pSh3g=";
       };
       torchvision = {
         version = "0.29.1";
-        url = "https://download.pytorch.org/whl/rocm7.2/torchvision-0.29.1%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-wIfdLaVB6kQGTZVdmTy+jotS20NnR8xpDXxqBf8MuUs=";
+        url = "https://download.pytorch.org/whl/rocm7.2/torchvision-0.29.1%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-5ghqFc5kY2GY2UmnnxSnN/VAvFk3NgLC9Hmvs81aQGQ=";
       };
       torchaudio = {
         version = "2.11.0";
-        url = "https://download.pytorch.org/whl/rocm7.2/torchaudio-2.11.0%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-4DFtk4NGz6T/BLkUBakezFC9GHgQI+yldjt58Pe5vIw=";
+        url = "https://download.pytorch.org/whl/rocm7.2/torchaudio-2.11.0%2Brocm7.2-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-kijhxTTQTYD6e0YgX0SNqUf9BvVXO6hgLwQbUE7bNZY=";
       };
     };
     # Linux x86_64 Intel XPU (oneAPI / SYCL)
@@ -279,164 +296,170 @@
     # propagatedBuildInputs of torch in python-overrides.nix.
     xpu = {
       torch = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/xpu/torch-2.10.0%2Bxpu-cp312-cp312-linux_x86_64.whl";
-        hash = "sha256-tHNXHUeJEvkogcwT8V+hj4Rj+w+4oGjJbtR6fUWk2go=";
+        version = "2.14.1";
+        url = "https://download.pytorch.org/whl/xpu/torch-2.14.1%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-KViVg3vhs0oPUT4Y4LygC+soqF2u5z7CdzSoZt2WyjE=";
       };
       torchvision = {
-        version = "0.25.0";
-        url = "https://download.pytorch.org/whl/xpu/torchvision-0.25.0%2Bxpu-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-atJUNJa8KeWdPdYUqU0JqphwMYrttmBFNE//3f7dLPg=";
+        version = "0.29.1";
+        url = "https://download.pytorch.org/whl/xpu/torchvision-0.29.1%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-e7gs+PvOf4a2zi9kc01Orp3o3CrdKvJDk4CH9kEe/k8=";
       };
       torchaudio = {
-        version = "2.10.0";
-        url = "https://download.pytorch.org/whl/xpu/torchaudio-2.10.0%2Bxpu-cp312-cp312-manylinux_2_28_x86_64.whl";
-        hash = "sha256-oD/un3Hi9OZC/P8vaokN6kYwm7cGrahDr40K5CBa4p8=";
+        version = "2.11.0";
+        url = "https://download.pytorch.org/whl/xpu/torchaudio-2.11.0%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl";
+        hash = "sha256-L7h8rntpua+EosqFksBy3H52o4UZ1KFXQc8rKMDevV4=";
       };
     };
   };
 
-  # Intel XPU runtime wheel pins (declared as Requires-Dist by torch-2.10.0+xpu).
+  # Intel XPU runtime wheel pins (declared as Requires-Dist by torch-2.14.1+xpu).
   # These are PyPI-hosted wheels from Intel except triton-xpu which lives on
-  # download.pytorch.org. All are py2.py3-none-manylinux_2_28_x86_64 binary
-  # distributions containing .so files and Python shims.
+  # download.pytorch.org. pyzes is packaged separately from native
+  # runtime libraries because it is a Python module.
+  pyzes = {
+    version = "0.1.2";
+    url = "https://files.pythonhosted.org/packages/74/46/90e1741b3926e3b8590dfaa819439891865568fc5c90a0f5596b76ee6bff/pyzes-0.1.2-py3-none-any.whl";
+    hash = "sha256-VjhoQ5kEmUBBQHGvr/+R7ofxiAdFezyw0xzV1aC32yM=";
+  };
+
   xpuRuntime = {
     intel-cmplr-lib-rt = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/3d/66/26dfd6a19f7faf595da12c21bdb4102c6f30755511c7f167f745b203fbb7/intel_cmplr_lib_rt-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-V/ZXqklEJyPlkQL7nj9etweZ2TceynqyrUb0T6zyEM8=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/5b/f4/c59236000ce3a470bfcae4053ad96e97c3c9febf2b38e5487046b7f4505f/intel_cmplr_lib_rt-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-jgAqr4l0HeO0JL2tUc5g6tIcyPTe6XD8y6iO48hFaS0=";
     };
     intel-cmplr-lib-ur = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/70/9a/a338de7fc24087c40d38401372618c8465103795baefe941eea3acf55678/intel_cmplr_lib_ur-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-FzDM4MZVkdFX1foazchEep7UGbUn6lLmbbCBWg+15EQ=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/8e/06/da0fcd62ee4672489ede80f322eec61b48a38695b0a5072d6d1075b37197/intel_cmplr_lib_ur-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-dLZKzoJ3sDGqNjKNyPh/f5WabKTaW2jGmSPTcoPgFmQ=";
     };
     intel-cmplr-lic-rt = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/a7/3b/30ce9123fd5368ac4f9abceca8cd7ee2f495c3e2b6f1b244285737210a8d/intel_cmplr_lic_rt-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-rWUcJpBpK/jJQO5lomuwY9BpWafirSdyL27bvx9TykY=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/2a/9c/cfdfb3429b32fbd2bed7a9bcce2989efa329ca1b87b70e03bc9170650512/intel_cmplr_lic_rt-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-7J98SVvaj10mBEIFaAjudc9MGhRZEM6Zng6JZNeM4bo=";
     };
     intel-sycl-rt = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/76/74/27684e2d0d32923da293f22b418c0c13919839444b67e86a8986f44938e7/intel_sycl_rt-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-KW2UWY4VC/bqTFqPFQX5jopIO/OLaTW43a1vcrHSW58=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/5b/9d/b183c4bdc59921b0e15006fb301b278d998abd5dc803051478de32da3476/intel_sycl_rt-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-yPSueHwzTWpItmUUsqwpx7tK7d4pOci6Yec3DKdI/OY=";
     };
     oneccl-devel = {
-      version = "2021.17.1";
-      url = "https://files.pythonhosted.org/packages/6f/69/761af812bbccc4decd4f5b7492aa533654773ae9dfc3487edec44a4d8126/oneccl_devel-2021.17.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-w/dDjxK5dj3SvLPOT0iyRieIU0lHVFpoEX9QO5qwHSo=";
+      version = "2022.1.1";
+      url = "https://files.pythonhosted.org/packages/d5/c1/a62b38dec8add789fae282fcdaaebbb1bf55db32922fcd2fb42f8523cdc1/oneccl_devel-2022.1.1-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-oIi6Z6NhC9tiG4IzWVPOtL2mW4EUajBqG7PGTkfUdzU=";
     };
     oneccl = {
-      version = "2021.17.1";
-      url = "https://files.pythonhosted.org/packages/3d/69/8050e96e5b099b349d9109f727ce39b4f57414a24d3eb71a12fdc48bad87/oneccl-2021.17.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-x3sWoWhtJS7OffMx2o5P7rN3bEC90DqPjplCrTeNj/g=";
+      version = "2022.1.1";
+      url = "https://files.pythonhosted.org/packages/1c/c0/54bf02d28010584627de21af467ee34026e231528e5141069080805076d4/oneccl-2022.1.1-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-6HetNyDo1t1F1xzwXdnWXmb1o4wJAAifFUJWnkNRLng=";
     };
     impi-rt = {
-      version = "2021.17.0";
-      url = "https://files.pythonhosted.org/packages/26/f9/4d676df06d5069144d1533a52860401ae9204cfe84ab69dc59a595233464/impi_rt-2021.17.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-e2XFpenfii/gzJjuWkTqThj5Dn0RhHq2ufmw31nB0Do=";
+      version = "2021.18.1";
+      url = "https://files.pythonhosted.org/packages/0e/88/a4f4392dcf96a33e53348584f0935f800292e96d093da298fcb8088ae9dd/impi_rt-2021.18.1-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-UcqJweZOYNhqfUCn1hJDErpjqvwD+2qswUCzxmNx2BQ=";
     };
     onemkl-license = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/88/11/b43e8cde058c368ce7f8f9b1ca9f812f7397e4309148da7d24cb6b81b513/onemkl_license-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-qBCyW7JKkNtEktgccc3hMYPYlRziaWDW3FbU9OPclf8=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/e3/ef/8437c187319e779a76f4dbb468a1863d729297d79a1b5f44b10a58c96ec2/onemkl_license-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-Of2ClkivksngPCK6Io8HF02Cmqov48X2zXBzuOuKmAU=";
     };
     onemkl-sycl-blas = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/1e/07/df0cd5b0ec5f0a0bcbc8e73e4b2cfca78449b3b521868b1e366bfe6f97a3/onemkl_sycl_blas-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-57tfKK/ARfy72JiRT0d9fnU17J+0W7lG7Z+Be9HvH1s=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/d6/c5/94ce322721013c42578398846e57da4273d1f8e48ab1e49ad311a418d36e/onemkl_sycl_blas-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-Ip3RlGK0pYjBVupzvOKf6vDpZDTXl6m644qJaU/EZJM=";
     };
     onemkl-sycl-dft = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/7c/b8/1ec88922a9a479f567183cf82d49041451bcb7afbb3195202d9a57e5a0ff/onemkl_sycl_dft-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-OuI/OCDwZRyLQ8/2Rt3STawpOCr2yyS/RtXIpHLIuJk=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/71/60/80d4fa8e4e100f290572cf99856e067195fb9d22a7f462b8e0993833c526/onemkl_sycl_dft-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cb00+MJbaGmkQKAerdJ0MVFgG/LQEbAcESBuyB9t6As=";
     };
     onemkl-sycl-lapack = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/78/c4/c2cf3e1990707f7f1918f1073e3a26c56e92f06c1525af39501b271ede23/onemkl_sycl_lapack-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-0qTXuia5CrM6L2TtbJXFlshyHuJRmD6vmkyYVtHjTHs=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/0c/ee/9058fe036b82bc742adb6280574502da2a8c70364a945829579fd3dd8084/onemkl_sycl_lapack-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-l/82JvmUY+UHNKhQNO0sp2VgG1xdOwVgaV2nrsC09ik=";
     };
     onemkl-sycl-rng = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/94/6a/3fc34f47c69bdfbfce1f6d02f18e0fd41459bb4e1204e2a5cae179c0986e/onemkl_sycl_rng-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-5EBkG3waAhxJdblbmYKLgBVQSNiQ6/0k80Bg/qpbM3U=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/f0/3c/4ee5d31e04539d1acd0a1acd3ddf722db570ac8c381d5bc2a9a197e31ca7/onemkl_sycl_rng-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-bSTuedotf+OLmd/fPDbjny3Hlr4KtcR3o+bRwkTtXM0=";
     };
     onemkl-sycl-sparse = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/a9/5f/4f0b81e5f83f5e42c549bd29a9398b507890ec24080d27cd7afada61521e/onemkl_sycl_sparse-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-kwzS0UquWhv+wH+hC4F8REeDRTqhplVA3kbgy/nQDeY=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/83/af/416bc19b3488129975a9bd1dbdb8bbe9340a49a802c1e24db6728e233359/onemkl_sycl_sparse-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-UOb+LNkBCQ1HP8VyABz6XA0ABxkDZ0XjpMlep0sy+cw=";
     };
     dpcpp-cpp-rt = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/9a/1f/ff1b20fe45c1a2077f1a11e2447826881987a76983facab763a72ee29fc8/dpcpp_cpp_rt-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-ZWTxncV0XAC0nqdJUt8TwmxOI6ogtykpKKMNdeOE+YY=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/7e/98/20fffd109174139f7dc5a3413ffca0d71e0ea0837b5d7b62b634aa44ad3d/dpcpp_cpp_rt-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-nnBY3t8YycyOW6/1ltxs8MUygH86WTS2DpW+L2nuQBQ=";
     };
     intel-opencl-rt = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/8b/de/6a4fa1e6e1ff1441a4197f08c92798367074f98e4f43ce0d94f36913ae90/intel_opencl_rt-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-9Ux5f9g5ueXkQciU6rDhrcg5SgazxN84BFItYAWmYdk=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/24/ac/08bb51b090cc1dc3ab24567901610b33d5495c76194e6714e26a2c66390a/intel_opencl_rt-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-sokbam80fyHSqfDocvuX4a70B7TDRxRRaZTdiE6l4Z4=";
     };
     mkl = {
-      version = "2025.3.0";
-      url = "https://files.pythonhosted.org/packages/6d/b4/ef531295ed33b929c6c5214421eeebe370f1be22536b6956b4aaf18fdbc5/mkl-2025.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-e4H10uA0Y3sYfKWGZoeMToiJmIp4454LbukuhGVo9mA=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/61/da/4921e17b1f455f7fed30d5cc0964f3289eee6a6cb03cdf7d5e20c14bd025/mkl-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-TVomRJgYqK69SyqvaykYMeaR+c90sVLfSbmc9Iu9U2A=";
     };
     intel-openmp = {
-      version = "2025.3.1";
-      url = "https://files.pythonhosted.org/packages/da/ad/72e2fb7e30f5fd2b7650b721c5979cf2a614538fd99afb45672b31157fb9/intel_openmp-2025.3.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-LDVB6idfDoQXJDYSoWtvH00Vwen8yWZn2wgk0HNfFBM=";
+      version = "2026.1.0";
+      url = "https://files.pythonhosted.org/packages/72/23/60aeb428e6b1fb34fb81d4970d91ff8b5deeeeb446e1628bd78f9e3d1f8b/intel_openmp-2026.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5oh/cBt9IyPtFHAIiTua8i5RGqqX4PycN+uL4kpTZrA=";
     };
     tbb = {
-      version = "2022.3.0";
-      url = "https://files.pythonhosted.org/packages/e3/9e/b7f1f7af53580e4e8cf39cf51b14c8e295d767b3ae9d78b5007d6058cfc8/tbb-2022.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-p+Eiy5im+II5QDQaoyPc3/+nfjZxKiKhrjp2Qw+p9BI=";
+      version = "2023.1.0";
+      url = "https://files.pythonhosted.org/packages/25/0c/0266c71e3fa50a71db5ce8a1d0807863df3215c5f7b5fe7c98b257561138/tbb-2023.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-ZK01JBxzallUmPU0Or7I6qogPp/g29v0uG03xaOrHZw=";
     };
     tcmlib = {
-      version = "1.4.1";
-      url = "https://files.pythonhosted.org/packages/a1/a4/38e8b5a27b66ab286168ba6c449771ed71d71ec76524e7f12401474a5151/tcmlib-1.4.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-DVvZjbSNMb7H/tulwjWZv5rkPHAW1MOUbSUkLTIM7ok=";
+      version = "1.5.0";
+      url = "https://files.pythonhosted.org/packages/60/24/aa409bb20703acc70cf4d3bc620a55c789639c2995b2667fb44ae7236ec9/tcmlib-1.5.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-nXwBz/Narpv1OQtiBoDr3xCn0hHCLWSIonoClQLn0Ko=";
     };
     umf = {
-      version = "1.0.2";
-      url = "https://files.pythonhosted.org/packages/27/8e/4a90b6aa955268988e7491f502b7ac2bd65cb954b4979bfcc892cf019b50/umf-1.0.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-700USiAHpzoaIu5XXuT1oYlKIGUyxvbXe0z1SGQ1Avs=";
+      version = "1.1.0";
+      url = "https://files.pythonhosted.org/packages/c4/72/2e0182f4e6a727a15d0a8a99a82182a4f5bdec1a4f5767acfd2abdc72070/umf-1.1.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-VnFSxe5rjhbMVrKaipprkY3h/r+Jh39x6i6CR+85/DI=";
     };
     intel-pti = {
-      version = "0.15.0";
-      url = "https://files.pythonhosted.org/packages/f4/f0/56874c288e637e1b8619813d5a928778a712e96456f19a2ca1f52b4c9eb0/intel_pti-0.15.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-Yp+9+0wXAZh9zJ+OLAP8GLPsmrXIRi7p3nHJbGK4Lsw=";
+      version = "1.0.1";
+      url = "https://files.pythonhosted.org/packages/46/d4/48737239235707852fef380005f53405740b08dc5f3700c72e5b43946452/intel_pti-1.0.1-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-TnrZ6VXS2tjkHNldIuirHkdrri5uNR8Oi0ZT/nerLgw=";
     };
     triton-xpu = {
-      version = "3.6.0";
-      url = "https://download.pytorch.org/whl/triton_xpu-3.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-e6neluXTZAC5lrn7nrOEQxlkU678Efr+GnuyJrxfuLs=";
+      version = "3.8.0";
+      url = "https://download.pytorch.org/whl/triton_xpu-3.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-h5sCcwTmF5EanYcopMwOMVEvPMuv3NB9ulc73WDPsIU=";
     };
   };
 
   # Custom nodes with pinned versions
   customNodes = {
     impact-pack = {
-      version = "8.28";
+      version = "9.6.1";
       owner = "ltdrdata";
       repo = "ComfyUI-Impact-Pack";
-      rev = "8.28";
-      hash = "sha256-V/gMPqo9Xx21+KpG5LPzP5bML9nGlHHMyVGoV+YgFWE=";
+      rev = "9.6.1";
+      hash = "sha256-sonQO3SdsSzTI4Pm92iK/qVEC7Oa9MdBR29NfBcIonw=";
     };
 
     rgthree-comfy = {
-      version = "git-2026-09-01-2c5342a8cb0e";
+      version = "git-2026-12-16-274be266c91a";
       owner = "rgthree";
       repo = "rgthree-comfy";
-      rev = "2c5342a8cb0eaecaabf61435a5f37dd594c510ba";
-      hash = "sha256-Z3yKY+6VW5wfsOkI+LrNFd3oZMXKVITtinsNXVXFNec=";
+      rev = "274be266c91a00b99123230ba6b7cba210e48fd5";
+      hash = "sha256-irKO6SYhIkgtLGUPS7zFnbtMpYR9MHMdzQfqasscpl4=";
     };
 
     kjnodes = {
-      version = "git-2026-09-07-c9869eade992";
+      version = "git-2026-12-15-01cec8f4519e";
       owner = "kijai";
       repo = "ComfyUI-KJNodes";
-      rev = "c9869eade9920a1b949de07c4a197156006bcceb";
-      hash = "sha256-8jhXmMmIdf99bkxZjPXcorPUIpEPEIjFthSTwJUVj+Y=";
+      rev = "01cec8f4519e35fdbd4f3e40c8e72bcf3fe692db";
+      hash = "sha256-199WXLFEW6hSo8uJ258ahnFaSaTYsVucYrpUgYuTaG4=";
     };
 
     gguf = {
@@ -448,11 +471,11 @@
     };
 
     ltxvideo = {
-      version = "git-2026-08-20-15d09abb5a18";
+      version = "git-2026-11-12-ced6bad92b82";
       owner = "Lightricks";
       repo = "ComfyUI-LTXVideo";
-      rev = "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d";
-      hash = "sha256-gIe9PgtRS+B7L3DR0stH1VTUhRxOSMf5W7THB/kGHsw=";
+      rev = "ced6bad92b82f90028e1e1fd5a37527302550fc5";
+      hash = "sha256-CTQixwxaeaFiX3puXnZ656QKZZc179QSHw3F+JkEecg=";
     };
 
     florence2 = {
@@ -464,11 +487,11 @@
     };
 
     bitsandbytes-nf4 = {
-      version = "2024-08-15";
+      version = "git-2026-09-29-6c523bf1ee37";
       owner = "comfyanonymous";
       repo = "ComfyUI_bitsandbytes_NF4";
-      rev = "6c65152bc48b28fc44cec3aa44035a8eba400eb9";
-      hash = "sha256-akwKtwW3uDOe/anox5B/WT7Fx2n+7hP0elaYO2cyJFk=";
+      rev = "6c523bf1ee37900757ee538e6683f1312b8f425c";
+      hash = "sha256-r8y21E3T9aPHgVugrlSbQLgkUhOvQF0++cC6iYtdciY=";
     };
 
     x-flux = {
@@ -496,11 +519,11 @@
     };
 
     wanvideo = {
-      version = "git-2026-05-24-088128b22424";
+      version = "git-2026-11-13-a7439db30bed";
       owner = "kijai";
       repo = "ComfyUI-WanVideoWrapper";
-      rev = "088128b224242e110d3906c6750e9a3a348a659b";
-      hash = "sha256-/S6sr/6VXx3UxticdE+oxzRtbs+LiG54egMdqIYuB1M=";
+      rev = "a7439db30bed0c5b5fa437d77ae8a7bb220dfd00";
+      hash = "sha256-ySiYwrms8QezjRQhKlEgIw6GuxYwDlFEVKzXjV8YwUU=";
     };
   };
 }

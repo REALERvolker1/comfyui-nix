@@ -92,8 +92,6 @@ let
   ];
 
   # Pre-built PyTorch wheels for macOS Apple Silicon
-  # PyTorch 2.5.1 is used instead of 2.9.x due to MPS bugs on macOS 26 (Tahoe)
-  # See: https://github.com/pytorch/pytorch/issues/167679
   darwinWheels = versions.pytorchWheels.darwinArm64;
 
   # Common build inputs for PyTorch wheels (manylinux compatibility)
@@ -109,17 +107,7 @@ let
   # These replace the `nvidia-*` PyPI wheels the torch wheel asks for, which we
   # strip from its metadata. nixpkgs does not always carry the exact versions
   # PyTorch pinned, and because the SONAMEs match, auto-patchelf accepts the
-  # substitution silently — any mismatch surfaces only at runtime. Current deltas
-  # against `torch-2.10.0+cu130`:
-  #
-  #   cuDNN         wheel wants 9.15.1.9  nixpkgs has 9.13.0.50  (older — risky direction)
-  #   NCCL          wheel wants 2.28.9    nixpkgs has 2.28.7     (older — risky direction)
-  #   cuSPARSELt    wheel wants 0.8.0     nixpkgs has 0.8.1.1    (newer — safe direction)
-  #
-  # The cuDNN/NCCL deltas are latent, not active: every symbol libtorch_cuda.so
-  # imports from them is still exported by the older builds. They clear once the
-  # nixpkgs input is bumped, which is blocked on the vendored-wheel metadata work
-  # in https://github.com/utensils/comfyui-nix/issues/81
+  # substitution silently — any mismatch surfaces only at runtime.
   cudaLibs = pkgs.lib.optionals useCuda (
     with cudaPackages;
     [
@@ -187,6 +175,7 @@ final: prev:
       for metadata in "$out/${final.python.sitePackages}"/torch-*.dist-info/METADATA; do
         if [[ -f "$metadata" ]]; then
           sed -i '/^Requires-Dist: cuda-bindings/d' "$metadata"
+          sed -i '/^Requires-Dist: cuda-toolkit/d' "$metadata"
           sed -i '/^Requires-Dist: nvidia-/d' "$metadata"
           sed -i '/^Requires-Dist: triton/d' "$metadata"
         fi
@@ -326,8 +315,7 @@ final: prev:
     };
   };
 }
-# macOS Apple Silicon - use PyTorch 2.5.1 wheels to avoid MPS bugs on macOS 26 (Tahoe)
-# PyTorch 2.9.x in nixpkgs has known issues with MPS on macOS 26
+# macOS Apple Silicon
 // lib.optionalAttrs useDarwinArm64 {
   torch = final.buildPythonPackage {
     pname = "torch";
@@ -339,14 +327,6 @@ final: prev:
     };
     dontBuild = true;
     dontConfigure = true;
-    # The 2.5.1 wheel pins sympy==1.13.1, which nixpkgs no longer ships. The
-    # combination has always been what this flake builds and runs, so relax the
-    # bound rather than pin sympy back. Drop this when the wheel is bumped.
-    pythonRelaxDeps = [ "sympy" ];
-    # pythonRelaxDeps normally runs in postBuild, which this prebuilt wheel
-    # skips via dontBuild. Remove this phase override when nixpkgs rewrites
-    # wheel metadata before its runtime dependency check.
-    preInstallPhases = [ "pythonRelaxDepsHook" ];
     nativeBuildInputs = [ pkgs.cctools ];
     # OpenCV's dependencies already load nixpkgs OpenMP. Loading the wheel's
     # second runtime afterwards crashes CPU matmul inside __kmp_suspend_64.
@@ -638,6 +618,13 @@ final: prev:
     # files under .data/data/lib), so it needs its own buildPythonPackage for
     # Python to import it. Without this, torch.compile / Inductor falls back
     # to nixpkgs' non-XPU triton or fails at dynamo compile time.
+    pyzes = final.buildPythonPackage {
+      pname = "pyzes";
+      inherit (versions.pyzes) version;
+      format = "wheel";
+      src = pkgs.fetchurl { inherit (versions.pyzes) url hash; };
+    };
+
     tritonXpu = final.buildPythonPackage {
       pname = "triton";
       version = versions.xpuRuntime.triton-xpu.version;
@@ -767,7 +754,7 @@ final: prev:
           fsspec
           setuptools
         ])
-        ++ [ tritonXpu ];
+        ++ [ tritonXpu pyzes ];
       propagatedNativeBuildInputs = [ intelOneapiRuntime ];
       pythonImportsCheck = [ ];
       doCheck = false;
@@ -939,27 +926,27 @@ final: prev:
 // lib.optionalAttrs (prev ? av) {
   av =
     let
-      # Use platform-specific abi3 wheels from PyPI (av 17.0.0, Python 3.12)
+      # Use platform-specific abi3 wheels from PyPI (av 19.1.0, Python 3.13)
       wheelSrc =
         if pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isx86_64 then
           pkgs.fetchurl {
-            url = "https://files.pythonhosted.org/packages/d2/59/d19bc3257dd985d55337d7f0414c019414b97e16cd3690ebf9941a847543/av-17.0.0-cp311-abi3-manylinux_2_28_x86_64.whl";
-            hash = "sha256-EGDLqF+X9KM3MRFp2SwLXhQ0Us+lyg5l+kmdeVXoWS4=";
+            url = "https://files.pythonhosted.org/packages/ce/11/93c598ed5b6add25853444c65f0a7a74186d4f919d272ec20f27f28a9af4/av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl";
+            hash = "sha256-EbA4/WqEIDD7fSvJu0PB/j/lcAn5j+fJrJpcJuHEwZA=";
           }
         else if pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isAarch64 then
           pkgs.fetchurl {
-            url = "https://files.pythonhosted.org/packages/00/c0/637721f3cd5bb8bd16105a1a08efd781fc12f449931bdb3a4d0cfd63fa55/av-17.0.0-cp311-abi3-manylinux_2_28_aarch64.whl";
-            hash = "sha256-tEDaasR9oGKdUJMW8kvNhY8zFY290PG3KT1x6ZvrJt4=";
+            url = "https://files.pythonhosted.org/packages/40/39/c2cc1b4c556f8f15b79b9088cdaac3f6effa61c2143766f85d078ab49a15/av-19.1.0-cp312-abi3-manylinux_2_28_aarch64.whl";
+            hash = "sha256-sSiY0dYXnr1UTpsQuFc5b5ZWy2VMPCrgBWdywGwQ3fA=";
           }
         else if pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isx86_64 then
           pkgs.fetchurl {
-            url = "https://files.pythonhosted.org/packages/b1/fb/55e3b5b5d1fc61466292f26fbcbabafa2642f378dc48875f8f554591e1a4/av-17.0.0-cp311-abi3-macosx_11_0_x86_64.whl";
-            hash = "sha256-7UAT+sd8MJpKaBQdz2FI8YIbsQc6NtQok3l2KmNy9xE=";
+            url = "https://files.pythonhosted.org/packages/da/04/63c5a86045eab856c882a8875e7c195343049887de6e85c4cc7d91043bac/av-19.1.0-cp312-abi3-macosx_11_0_x86_64.whl";
+            hash = "sha256-5Psgp2DCUzklNxbUtecmu9Wm0HOBFql8yUQ3j0IIaUA=";
           }
         else if pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isAarch64 then
           pkgs.fetchurl {
-            url = "https://files.pythonhosted.org/packages/52/03/9ace1acc08bc9ae38c14bf3a4b1360e995e4d999d1d33c2cbd7c9e77582a/av-17.0.0-cp311-abi3-macosx_14_0_arm64.whl";
-            hash = "sha256-5Etsg+nzvp957ofQt3onzqmpzWe9YwNiyGt+VqdI37s=";
+            url = "https://files.pythonhosted.org/packages/2e/34/b13c48f65a1003dfd95d7578861bd32205775f8ef63a4f152d103bcccc73/av-19.1.0-cp312-abi3-macosx_14_0_arm64.whl";
+            hash = "sha256-E8xUEI27wBChXZRpIxndQYTsIcukZhbwUXv1idvfgUM=";
           }
         else
           # Fallback to source build for unsupported platforms
@@ -968,7 +955,7 @@ final: prev:
     if wheelSrc != null then
       final.buildPythonPackage {
         pname = "av";
-        version = "17.0.0";
+        version = "19.1.0";
         format = "wheel";
         src = wheelSrc;
         # Wheel contains bundled FFmpeg libraries
@@ -1050,22 +1037,6 @@ final: prev:
   });
 }
 
-# httpcore2 2.13.1 uses 10ms cancellation deadlines in its tests, which can
-# expire before the intended cancellation point under parallel build load.
-# Give the tests more time without disabling checks or changing runtime code.
-# Revisit this workaround when nixpkgs updates httpcore2.
-// lib.optionalAttrs (prev ? httpcore2) {
-  httpcore2 = prev.httpcore2.overridePythonAttrs (old: {
-    # Keep the version check inside the package override: forcing the version
-    # in optionalAttrs would recurse while constructing the Python package set.
-    # The original preCheck returns to the repository root via popd.
-    preCheck = (old.preCheck or "") + lib.optionalString (old.version == "2.13.1") ''
-      substituteInPlace tests/httpcore2/test_cancellations.py \
-        --replace-fail 'move_on_after(0.01)' 'move_on_after(0.2)'
-    '';
-  });
-}
-
 # Astropy already marks its SAMP standard-profile integration tests as flaky
 # in CI. The local hub/client RPC test can time out under Nix build load.
 # Exclude only the reported failing node, not the astronomy/numerical tests.
@@ -1125,33 +1096,13 @@ final: prev:
   });
 }
 
-# peft's LoRA-FA and LoRA+ optimizer tests reference an LRScheduler name that
-# is undefined under Apple Silicon's pinned torch 2.5.1, so collection errors.
-# These optimizers are not used by the bundled nodes (Florence2 uses peft LoRA).
-// lib.optionalAttrs (useDarwinArm64 && prev ? peft) {
-  peft = prev.peft.overridePythonAttrs (old: {
-    disabledTestPaths = (old.disabledTestPaths or [ ]) ++ [
-      "tests/test_lorafa.py"
-      "tests/test_loraplus.py"
-    ];
-  });
-}
-
 # Keep accelerate's tests compatible with our platform-specific torch wheels.
 // lib.optionalAttrs (prev ? accelerate) {
   accelerate = prev.accelerate.overridePythonAttrs (old: {
     disabledTests =
       (old.disabledTests or [ ])
-      # torch 2.10.0 inductor cannot run this test in the Nix sandbox.
-      ++ lib.optionals (useCuda || useRocm || useXpu) [ "test_convert_to_fp32" ]
-      # FSDP2 requires torch >= 2.6; Apple Silicon intentionally uses 2.5.1
-      # for MPS stability. This test lacks a working version guard.
-      ++ lib.optionals useDarwinArm64 [ "test_param_mapping_error_handling" ];
-    # Same FSDP2 gap: newer accelerate adds an FSDP2 plugin test class that
-    # needs torch.distributed.fsdp APIs missing from torch 2.5.1.
-    disabledTestPaths =
-      (old.disabledTestPaths or [ ])
-      ++ lib.optionals useDarwinArm64 [ "tests/fsdp/test_fsdp.py::FSDP2PluginIntegration" ];
+      # TorchInductor cannot run this test in the Nix sandbox.
+      ++ lib.optionals (useCuda || useRocm || useXpu) [ "test_convert_to_fp32" ];
   });
 }
 

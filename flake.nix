@@ -1,5 +1,5 @@
 {
-  description = "A Nix flake for ComfyUI with Python 3.12";
+  description = "A Nix flake for ComfyUI with Python 3.13";
 
   nixConfig = {
     extra-substituters = [
@@ -106,7 +106,7 @@
 
           mkPython =
             pkgs: gpuSupport:
-            pkgs.python312.override {
+            pkgs.python313.override {
               packageOverrides = pythonOverridesFor pkgs gpuSupport "rocm71";
             };
 
